@@ -285,8 +285,8 @@ svg text{font-family:system-ui,Arial,sans-serif}
     <h2>Sertifikat partisipasi</h2>
     <canvas id="cert" width="1400" height="990" aria-label="Pratinjau sertifikat partisipasi BRESTA"></canvas>
     <div class="row noprint" style="justify-content:center">
-      <button class="btn" id="dlCert">⬇ Unduh sertifikat (PNG)</button>
-      <button class="btn alt" onclick="window.print()">🖨 Cetak halaman</button>
+      <button class="btn" id="dlPdf">⬇ Unduh sertifikat (PDF)</button>
+      <button class="btn alt" id="dlCert">Unduh PNG</button>
     </div>
     <div class="ok" style="margin-top:18px">Terima kasih telah menyelesaikan pembelajaran BRESTA. Tetap kenali kondisi payudaramu dan konsultasikan ke tenaga kesehatan bila ada perubahan baru atau kekhawatiran.</div>
   </div>
@@ -545,9 +545,40 @@ function drawCert(name){
   g.fillText("Sertifikat ini merupakan bukti penyelesaian materi edukasi, bukan sertifikat kompetensi",W/2,885);
   g.fillText("atau bukti kemampuan melakukan pemeriksaan klinis.",W/2,917);
 }
-$("dlCert").onclick = function(){
+function saveBlob(blob, name){
   var a = document.createElement("a");
-  a.download = "Sertifikat-BRESTA.png"; a.href = $("cert").toDataURL("image/png"); a.click();
+  a.download = name; a.href = URL.createObjectURL(blob);
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);}, 4000);
+}
+/* PDF A4 landscape dibuat langsung di browser (tanpa library), berisi gambar sertifikat */
+function makePDF(){
+  var c = $("cert");
+  var bin = atob(c.toDataURL("image/jpeg",0.95).split(",")[1]);
+  var jpg = new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) jpg[i] = bin.charCodeAt(i);
+  var enc = new TextEncoder(), parts = [], off = [], len = 0;
+  function add(x){ var u = typeof x==="string" ? enc.encode(x) : x; parts.push(u); len += u.length; }
+  function obj(n, body){ off[n] = len; add(n+" 0 obj\n"); body(); add("endobj\n"); }
+  add("%PDF-1.4\n");
+  obj(1,function(){ add("<< /Type /Catalog /Pages 2 0 R >>\n"); });
+  obj(2,function(){ add("<< /Type /Pages /Kids [3 0 R] /Count 1 >>\n"); });
+  obj(3,function(){ add("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\n"); });
+  obj(4,function(){
+    add("<< /Type /XObject /Subtype /Image /Width "+c.width+" /Height "+c.height+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+jpg.length+" >>\nstream\n");
+    add(jpg); add("\nendstream\n");
+  });
+  var content = "q 842 0 0 595 0 0 cm /Im0 Do Q";
+  obj(5,function(){ add("<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream\n"); });
+  var xref = len;
+  add("xref\n0 6\n0000000000 65535 f \n");
+  for(var n=1;n<=5;n++) add(("0000000000"+off[n]).slice(-10)+" 00000 n \n");
+  add("trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF");
+  return new Blob(parts,{type:"application/pdf"});
+}
+$("dlPdf").onclick = function(){ saveBlob(makePDF(), "Sertifikat-BRESTA.pdf"); };
+$("dlCert").onclick = function(){
+  $("cert").toBlob(function(b){ saveBlob(b, "Sertifikat-BRESTA.png"); }, "image/png");
 };
 
 go(0);
