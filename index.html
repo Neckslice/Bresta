@@ -22,15 +22,16 @@
   --co-bg:var(--nila); --co-fg:#fff;
 }
 body[data-theme="0"]{--bg:var(--mawar);--fg:#fff;--mut:#FFE3EC;--ac:var(--kunyit);--acfg:var(--nila);--rule:rgba(255,255,255,.35)}
-body[data-theme="1"],body[data-theme="5"]{--bg:var(--kapas);--fg:var(--nila);--mut:#46507E;--ac:var(--mawar);--acfg:#fff;--rule:rgba(30,42,94,.2);
+body[data-theme="2"],body[data-theme="6"]{--bg:var(--kapas);--fg:var(--nila);--mut:#46507E;--ac:var(--mawar);--acfg:#fff;--rule:rgba(30,42,94,.2);
   --btn-bg:var(--nila);--btn-fg:#fff;--btn-ol:var(--nila);--btn-sh:var(--mawar)}
-body[data-theme="2"],body[data-theme="6"]{--bg:var(--nila);--fg:var(--kapas);--mut:#C9CDE8;--ac:var(--kunyit);--acfg:var(--nila);--rule:rgba(246,243,250,.28);
+body[data-theme="3"],body[data-theme="7"]{--bg:var(--nila);--fg:var(--kapas);--mut:#C9CDE8;--ac:var(--kunyit);--acfg:var(--nila);--rule:rgba(246,243,250,.28);
   --btn-bg:var(--kunyit);--btn-fg:var(--nila);--btn-ol:var(--nila);--btn-sh:var(--mawar);--co-bg:var(--kunyit);--co-fg:var(--nila)}
-body[data-theme="3"]{--bg:var(--kunyit);--fg:var(--nila);--mut:#2B3568;--ac:var(--nila);--acfg:var(--kunyit);--rule:rgba(30,42,94,.28);
+body[data-theme="4"]{--bg:var(--kunyit);--fg:var(--nila);--mut:#2B3568;--ac:var(--nila);--acfg:var(--kunyit);--rule:rgba(30,42,94,.28);
   --btn-bg:var(--nila);--btn-fg:#fff;--btn-ol:var(--nila);--btn-sh:#fff;--tile-sh:var(--nila);--sel-bg:var(--nila);--sel-fg:#fff}
-body[data-theme="4a"],body[data-theme="4b"],body[data-theme="4c"]{--fg:var(--nila);--mut:#394272;--ac:var(--mawar);--acfg:#fff;--rule:rgba(30,42,94,.25);
+body[data-theme="5a"],body[data-theme="5b"],body[data-theme="5c"]{--fg:var(--nila);--mut:#394272;--ac:var(--mawar);--acfg:#fff;--rule:rgba(30,42,94,.25);
   --btn-bg:var(--nila);--btn-fg:#fff;--btn-ol:var(--nila);--btn-sh:var(--mawar)}
-body[data-theme="4a"]{--bg:var(--daun-l)} body[data-theme="4b"]{--bg:var(--bunga)} body[data-theme="4c"]{--bg:#FFE6A8}
+body[data-theme="5a"]{--bg:var(--daun-l)} body[data-theme="5b"]{--bg:var(--bunga)} body[data-theme="5c"]{--bg:#FFE6A8}
+body[data-theme="1"]{--bg:#DDE3F8;--fg:var(--nila);--mut:#46507E;--ac:var(--mawar);--acfg:#fff;--rule:rgba(30,42,94,.22);--btn-bg:var(--nila);--btn-fg:#fff;--btn-ol:var(--nila);--btn-sh:var(--mawar)}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -218,7 +219,7 @@ h1.ch{font:400 clamp(28px,6vw,52px)/1.05 var(--head);overflow:hidden;padding-bot
 label.f{display:block;font-weight:700;margin:20px 0 6px}
 input[type=text],input[type=number]{width:100%;max-width:420px;padding:14px 16px;border:2.5px solid var(--nila);border-radius:16px;font:500 18px var(--body);background:#fff;color:var(--nila)}
 .err{color:var(--mawar-d);font-weight:700;min-height:1.6em;margin:12px 0 0}
-body[data-theme="3"] .err,body[data-theme="4b"] .err{color:var(--nila)}
+body[data-theme="4"] .err,body[data-theme="5b"] .err{color:var(--nila)}
 
 /* health alert */
 .aicon{width:112px;height:112px;margin:6px 0 18px}
@@ -274,6 +275,29 @@ footer p{margin:0;max-width:60ch}
 @media(max-width:480px){.sd-card{grid-template-columns:1fr}.sd-n{width:60px;height:60px;font-size:30px}.btn{padding:15px 22px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.ring .v{stroke-dashoffset:0}}
 @media print{header,footer,.row,.noprint{display:none!important}body::after{display:none}}
+
+/* tes: pretest dan post-test */
+#preStage,#ptStage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#preStage input,#ptStage input{-webkit-user-select:text;user-select:text}
+body[data-theme="1"] .check .box,body[data-theme="6"] .check .box{border-color:var(--nila)}
+body[data-theme="1"] .check input:checked+.box,body[data-theme="6"] .check input:checked+.box{background:var(--mawar);border-color:var(--mawar)}
+body[data-theme="1"] .check .box svg,body[data-theme="6"] .check .box svg{stroke:#fff}
+.tmeta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;max-width:640px}
+.tclock{font:400 22px var(--head);color:var(--fg);font-variant-numeric:tabular-nums}
+.tclock.low{color:var(--ac)}
+.tbar{height:10px;border-radius:8px;background:var(--rule);max-width:640px;margin:2px 0 22px;overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:var(--ac);border-radius:8px}
+.tnote{max-width:640px;margin:0 0 14px;font-weight:700;color:var(--ac)}
+.tiles.scale{max-width:420px}
+.rule-list{max-width:640px}
+#away{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(30,42,94,.92)}
+#away.on{display:flex}
+#away .box{max-width:460px;background:var(--kunyit);color:var(--nila);border:2.5px solid var(--nila);border-radius:28px 28px 28px 8px;padding:28px;box-shadow:8px 8px 0 var(--mawar)}
+#away h2{font:400 26px/1.15 var(--head);margin:0 0 12px}
+#away p{margin:0 0 20px}
+.hintline{margin:14px 0 0;font-weight:600;color:var(--mut)}
+@media print{#preStage,#ptStage{display:none!important}}
+@media(max-width:480px){.sdot{width:22px;height:22px;margin-left:7px;font-size:12px}.sdot::before{width:7px}}
 </style>
 </head>
 <body data-theme="0">
@@ -329,13 +353,14 @@ footer p{margin:0;max-width:60ch}
     <div class="wrap">
       <div class="two">
         <div>
-          <h2>Lima bab, dipelajari berurutan</h2>
+          <h2>Enam bab, dipelajari berurutan</h2>
           <ol class="bablist">
-            <li><span class="n">1</span><div><strong>Edukasi kanker payudara</strong><span class="d">Pengertian, tanda perubahan, faktor risiko, dan anatomi payudara.</span></div></li>
-            <li><span class="n">2</span><div><strong>Video demonstrasi SADARI</strong><span class="d">Tonton langkah-langkah pemeriksaan payudara sendiri.</span></div></li>
-            <li><span class="n">3</span><div><strong>Know your breast</strong><span class="d">Refleksi untuk mengenali kondisi dan perubahan pada dirimu.</span></div></li>
-            <li><span class="n">4</span><div><strong>Health alert</strong><span class="d">Pesan tindak lanjut dan kapan perlu ke tenaga kesehatan.</span></div></li>
-            <li><span class="n">5</span><div><strong>Post-test dan sertifikat</strong><span class="d">Uji pemahamanmu, lalu unduh sertifikat partisipasi.</span></div></li>
+            <li><span class="n">1</span><div><strong>Pretest</strong><span class="d">Kerjakan sendiri 24 soal pengetahuan dan 20 pernyataan sikap, sebelum belajar.</span></div></li>
+            <li><span class="n">2</span><div><strong>Edukasi kanker payudara</strong><span class="d">Pengertian, tanda perubahan, faktor risiko, dan anatomi payudara.</span></div></li>
+            <li><span class="n">3</span><div><strong>Video demonstrasi SADARI</strong><span class="d">Tonton langkah-langkah pemeriksaan payudara sendiri.</span></div></li>
+            <li><span class="n">4</span><div><strong>Know your breast</strong><span class="d">Refleksi untuk mengenali kondisi dan perubahan pada dirimu.</span></div></li>
+            <li><span class="n">5</span><div><strong>Health alert</strong><span class="d">Pesan tindak lanjut dan kapan perlu ke tenaga kesehatan.</span></div></li>
+            <li><span class="n">6</span><div><strong>Post-test dan sertifikat</strong><span class="d">Kerjakan soal yang sama sekali lagi, lalu unduh sertifikat partisipasi.</span></div></li>
           </ol>
         </div>
         <div>
@@ -352,7 +377,9 @@ footer p{margin:0;max-width:60ch}
 
       <div class="consent-box" id="mulai">
         <h2>Privasi dan persetujuan</h2>
-        <p>Data yang dikumpulkan hanya kode responden (atau inisial), usia, kelas, dan skor post-test untuk keperluan penelitian. Kami tidak meminta alamat, nomor telepon, atau foto. Jawaban pada menu Know your breast hanya diproses di perangkatmu dan tidak dikirim ke mana pun. Untuk responden di bawah 18 tahun, keikutsertaan mengikuti persetujuan orang tua/wali dan sekolah sesuai prosedur etik penelitian.</p>
+        <p>Data yang dikumpulkan hanya kode responden (atau inisial), usia, kelas, serta jawaban dan skor pretest dan post-test untuk keperluan penelitian. Kami tidak meminta alamat, nomor telepon, atau foto. Jawaban pada menu Know your breast hanya diproses di perangkatmu dan tidak dikirim ke mana pun. Untuk responden di bawah 18 tahun, keikutsertaan mengikuti persetujuan orang tua/wali dan sekolah sesuai prosedur etik penelitian.</p>
+        <div class="callout" style="margin:18px 0 0">Pretest dan post-test berisi soal yang sama. Kerjakan sendiri, tanpa AI, buku, atau bantuan teman, karena hasilnya dipakai untuk melihat apakah website ini membantu.</div>
+        <div id="resumeNote" class="small" hidden style="margin-top:16px"></div>
         <label class="check"><input type="checkbox" id="consent"><span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>Saya sudah membaca informasi di atas, bersedia mengikuti pembelajaran BRESTA, dan (bila diperlukan) sudah mendapat izin orang tua/wali.</span></label>
         <button class="btn" id="startBtn" disabled>Mulai belajar</button>
       </div>
@@ -360,23 +387,40 @@ footer p{margin:0;max-width:60ch}
   </div>
 </section>
 
-<!-- 1 EDUKASI -->
-<section class="chapter" id="s1" style="--ph:1">
+<!-- 1 PRETEST -->
+<section class="chapter" id="s1">
   <div class="wrap">
-    <div class="chhead"><span class="badge">1</span><h1 class="ch"><span class="ch-in">Edukasi kanker payudara</span></h1></div>
+    <div id="preWizard">
+      <div class="chhead"><span class="badge">1</span><h1 class="ch"><span class="ch-in">Pretest</span></h1></div>
+      <div id="preStage"></div>
+    </div>
+    <div id="preDone" hidden>
+      <h2 class="qtext" style="margin-top:0">Pretest selesai.</h2>
+      <p class="lead">Terima kasih sudah mengerjakan dengan jujur. Skor pretest sengaja tidak ditampilkan sekarang. Kamu akan melihat perbandingannya setelah post-test.</p>
+      <p class="small" id="sendStatPre"></p>
+      <div class="row"><span></span><button class="btn" data-go="2">Lanjut ke edukasi <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 EDUKASI -->
+<section class="chapter" id="s2" style="--ph:1">
+  <div class="wrap">
+    <div class="chhead"><span class="badge">2</span><h1 class="ch"><span class="ch-in">Edukasi kanker payudara</span></h1></div>
     <p class="lead">Pilih satu bagian untuk dibaca. Informasi ini menambah pengetahuanmu, bukan untuk mendiagnosis.</p>
     <div class="tabs" id="eduTabs" role="tablist" aria-label="Bagian edukasi"></div>
     <div class="segs" id="eduSegs" aria-hidden="true"></div>
     <p class="small" id="eduProg" style="margin-top:8px"></p>
     <div id="eduPanel" role="tabpanel" aria-live="polite"></div>
-    <div class="row"><button class="btn ghost" data-go="0">Kembali</button><button class="btn" data-go="2">Lanjut ke video <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <p class="hintline" id="eduHint">Buka kelima bagian di atas untuk melanjutkan ke video.</p>
+    <div class="row"><button class="btn ghost" data-go="0">Kembali</button><button class="btn" id="toVideo" data-go="3" hidden>Lanjut ke video <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
 </section>
 
 <!-- 2 VIDEO -->
-<section class="chapter" id="s2">
+<section class="chapter" id="s3">
   <div class="wrap">
-    <div class="chhead"><span class="badge">2</span><h1 class="ch"><span class="ch-in">Video demonstrasi SADARI</span></h1></div>
+    <div class="chhead"><span class="badge">3</span><h1 class="ch"><span class="ch-in">Video demonstrasi SADARI</span></h1></div>
     <p class="lead">Tonton videonya. Kamu bisa memutarnya berulang kali. Video memakai model atau ilustrasi edukatif dan dilengkapi subtitel.</p>
     <div class="vframe" style="margin-top:26px"><div class="video" id="videoBox"></div></div>
     <div class="vctl">
@@ -405,34 +449,34 @@ footer p{margin:0;max-width:60ch}
       </div>
     </div>
     <div class="callout">Waktu yang umum disarankan untuk SADARI adalah beberapa hari setelah haid selesai, saat payudara tidak terlalu padat atau nyeri.</div>
-    <div class="row"><button class="btn ghost" data-go="1">Kembali</button><button class="btn" id="toKyb" data-go="3" disabled>Lanjut ke refleksi <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="row"><button class="btn ghost" data-go="2">Kembali</button><button class="btn" id="toKyb" data-go="4" disabled>Lanjut ke refleksi <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
 </section>
 
 <!-- 3 KNOW YOUR BREAST -->
-<section class="chapter" id="s3">
+<section class="chapter" id="s4">
   <div class="wrap">
-    <div class="chhead"><span class="badge">3</span><h1 class="ch"><span class="ch-in">Know your breast</span></h1></div>
+    <div class="chhead"><span class="badge">4</span><h1 class="ch"><span class="ch-in">Know your breast</span></h1></div>
     <p class="lead">Refleksi singkat untuk mengenali kondisi dan perubahan pada dirimu. Ini bukan diagnosis, dan jawabanmu tidak disimpan.</p>
     <div id="kybStage"></div>
   </div>
 </section>
 
 <!-- 4 HEALTH ALERT -->
-<section class="chapter" id="s4">
+<section class="chapter" id="s5">
   <div class="wrap">
-    <div class="chhead"><span class="badge">4</span><h1 class="ch"><span class="ch-in">Health alert</span></h1></div>
+    <div class="chhead"><span class="badge">5</span><h1 class="ch"><span class="ch-in">Health alert</span></h1></div>
     <div id="alertBox"></div>
     <div class="safety"><strong>Peringatan keselamatan</strong>SADARI bukan alat diagnosis dan tidak menggantikan pemeriksaan klinis. Website ini tidak dapat menentukan apakah payudara normal atau abnormal, maupun memastikan ada atau tidaknya kanker. Penilaian dilakukan oleh tenaga kesehatan.</div>
-    <div class="row"><button class="btn ghost" id="kybRetry">Ulangi refleksi</button><button class="btn" data-go="5">Lanjut ke post-test <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="row"><button class="btn ghost" id="kybRetry">Ulangi refleksi</button><button class="btn" data-go="6">Lanjut ke post-test <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
 </section>
 
 <!-- 5 POST-TEST -->
-<section class="chapter" id="s5">
+<section class="chapter" id="s6">
   <div class="wrap">
     <div id="ptWizard">
-      <div class="chhead"><span class="badge">5</span><h1 class="ch"><span class="ch-in">Post-test dan sertifikat</span></h1></div>
+      <div class="chhead"><span class="badge">6</span><h1 class="ch"><span class="ch-in">Post-test dan sertifikat</span></h1></div>
       <div id="ptStage"></div>
     </div>
 
@@ -442,6 +486,7 @@ footer p{margin:0;max-width:60ch}
         <div>
           <h1 class="ch" style="overflow:visible"><span style="display:block">Terima kasih, kamu sudah selesai.</span></h1>
           <p class="lead" id="scoreText" style="margin-top:12px"></p>
+          <p class="lead" id="cmpText" style="margin-top:6px"></p>
           <p class="small" id="sendStat"></p>
         </div>
       </div>
@@ -473,6 +518,7 @@ footer p{margin:0;max-width:60ch}
   </div>
 </div>
 <canvas id="confetti" aria-hidden="true"></canvas>
+<div id="away" role="alertdialog" aria-modal="true" aria-labelledby="awayH"><div class="box"><h2 id="awayH">Kamu meninggalkan halaman tes</h2><p id="awayP"></p><button class="btn" id="awayBtn">Lanjut mengerjakan</button></div></div>
 
 <script>
 /* =========================================================
@@ -487,42 +533,385 @@ var CONFIG = {
   PENYELENGGARA: "",
   // Nama dan jabatan penandatangan pada sertifikat (boleh dikosongkan)
   PENANDATANGAN: "",
-  JABATAN: ""
+  JABATAN: "",
+  // Batas waktu tiap soal pengetahuan dalam detik. 0 = tanpa batas waktu.
+  WAKTU_PER_SOAL: 45
 };
 
-/* Soal post-test: CONTOH. Ganti dengan butir soal yang sudah valid dan reliabel
-   sesuai proposal. a = indeks jawaban benar (mulai dari 0). */
+/* Soal pengetahuan (24 butir, urutan asli kuesioner). a = indeks jawaban benar (0=A). */
 var QUESTIONS = [
-  {q:"Apa yang dimaksud dengan kanker payudara?",
-   o:["Infeksi kulit di sekitar payudara","Pertumbuhan sel abnormal pada jaringan payudara","Pembesaran payudara karena perubahan hormon saat haid","Penyumbatan pada saluran ASI akibat menyusui"],
-   a:1, e:"Kanker payudara adalah pertumbuhan sel abnormal pada jaringan payudara."},
-  {q:"Perubahan berikut yang sebaiknya dikonsultasikan ke tenaga kesehatan adalah…",
-   o:["Payudara terasa lebih padat menjelang haid","Ukuran kedua payudara sedikit berbeda sejak lama","Benjolan baru yang menetap","Payudara terasa sedikit nyeri sehari sebelum haid"],
-   a:2, e:"Benjolan atau penebalan baru yang menetap perlu dinilai tenaga kesehatan."},
-  {q:"Bagian payudara yang berfungsi mengalirkan susu menuju puting disebut…",
-   o:["Lobulus","Duktus","Areola","Jaringan lemak"],
-   a:1, e:"Duktus adalah saluran susu. Lobulus adalah kelenjar penghasil susu."},
-  {q:"Apa fungsi lobulus secara sederhana?",
-   o:["Menopang bentuk payudara","Menyaring cairan tubuh","Menghasilkan susu","Menutup puting"],
-   a:2, e:"Lobulus adalah kelenjar kecil yang menghasilkan susu."},
-  {q:"Tujuan utama melakukan SADARI adalah…",
-   o:["Mendiagnosis kanker payudara sendiri","Mengenali kondisi dan perubahan payudara sendiri","Menggantikan pemeriksaan oleh dokter","Menentukan ukuran payudara"],
-   a:1, e:"SADARI bertujuan mengenali kondisi dan perubahan payudara, bukan mendiagnosis."},
-  {q:"Saat mengamati payudara di depan cermin, yang diperhatikan adalah…",
-   o:["Hanya ukuran payudara","Bentuk, kulit, dan puting, termasuk perubahan yang tampak","Warna pakaian dalam","Berat badan"],
-   a:1, e:"Perhatikan bentuk, ukuran, kulit, dan puting, dengan tangan di sisi tubuh dan diangkat ke atas kepala."},
-  {q:"Perabaan payudara pada SADARI sebaiknya menggunakan…",
-   o:["Ujung kuku","Kepalan tangan","Bantalan jari dengan pola yang teratur","Satu jari dengan tekanan sangat keras"],
-   a:2, e:"Gunakan bantalan jari dan pola sistematis, mencakup area hingga ketiak."},
-  {q:"Mengapa penting mengenali kondisi payudara yang biasa bagi diri sendiri (breast awareness)?",
-   o:["Agar perubahan baru lebih mudah disadari","Agar tidak perlu ke tenaga kesehatan","Agar payudara menjadi lebih kencang","Agar siklus haid teratur"],
-   a:0, e:"Dengan mengenali kondisi yang biasa, perubahan baru lebih mudah disadari."},
-  {q:"Payudara dapat terasa lebih padat atau sensitif menjelang haid. Hal ini menunjukkan bahwa…",
-   o:["Pasti ada kelainan","Kondisi payudara dapat berubah mengikuti siklus menstruasi","Kamu harus berhenti melakukan SADARI","Itu tanda pasti kanker"],
-   a:1, e:"Bentuk dan kepekaan payudara dapat berubah mengikuti siklus menstruasi."},
-  {q:"Jika kamu menyadari perubahan baru pada payudara, tindakan yang tepat adalah…",
-   o:["Menunggu sampai terasa nyeri","Menilai sendiri melalui internet","Berkonsultasi dengan tenaga kesehatan","Mengabaikannya karena masih remaja"],
-   a:2, e:"Konsultasikan ke tenaga kesehatan (puskesmas, klinik, atau fasilitas kesehatan) tanpa menunda."}
+ {
+  "q": "Apa yang dimaksud dengan Pemeriksaan Payudara Sendiri (SADARI)?",
+  "o": [
+   "Pemeriksaan payudara oleh dokter menggunakan alat khusus",
+   "Pemeriksaan payudara sendiri dengan cara melihat dan meraba",
+   "Pemeriksaan payudara menggunakan mamografi (foto rontgen payudara)",
+   "Pemeriksaan darah untuk menemukan kanker payudara"
+  ],
+  "a": 1,
+  "e": "SADARI adalah pemeriksaan payudara yang dilakukan sendiri, dengan cara melihat dan meraba.",
+  "s": "Pengertian dan Waktu Rutin SADARI"
+ },
+ {
+  "q": "Apa tujuan utama SADARI?",
+  "o": [
+   "Mencegah agar kanker payudara tidak pernah terjadi",
+   "Memperbesar ukuran payudara",
+   "Mengenal kondisi normal payudara sendiri agar perubahan cepat diketahui",
+   "Menggantikan pemeriksaan di puskesmas atau rumah sakit"
+  ],
+  "a": 2,
+  "e": "SADARI membantu kamu mengenal kondisi normal payudaramu, sehingga perubahan cepat disadari. SADARI tidak mencegah kanker dan tidak menggantikan pemeriksaan tenaga kesehatan.",
+  "s": "Pengertian dan Waktu Rutin SADARI"
+ },
+ {
+  "q": "Siapa yang sebaiknya mengenal dan melakukan SADARI?",
+  "o": [
+   "Perempuan sejak remaja yang sudah menstruasi",
+   "Hanya perempuan yang sudah menikah",
+   "Hanya perempuan berusia di atas 50 tahun",
+   "Hanya perempuan yang punya keluhan pada payudara"
+  ],
+  "a": 0,
+  "e": "Perempuan sebaiknya mengenal payudaranya sejak remaja, setelah mulai menstruasi.",
+  "s": "Pengertian dan Waktu Rutin SADARI"
+ },
+ {
+  "q": "Seberapa sering SADARI sebaiknya dilakukan?",
+  "o": [
+   "Setiap hari",
+   "Satu kali setahun",
+   "Hanya saat ada keluhan",
+   "Rutin satu kali setiap bulan"
+  ],
+  "a": 3,
+  "e": "SADARI sebaiknya dilakukan rutin satu kali setiap bulan, agar kamu terbiasa dengan kondisi payudaramu.",
+  "s": "Pengertian dan Waktu Rutin SADARI"
+ },
+ {
+  "q": "Bagian payudara yang menyalurkan ASI ke puting adalah …",
+  "o": [
+   "Saluran susu (duktus)",
+   "Jaringan lemak",
+   "Otot dada",
+   "Tulang rusuk"
+  ],
+  "a": 0,
+  "e": "Saluran susu (duktus) menyalurkan ASI dari kelenjar susu menuju puting.",
+  "s": "Mengenal Payudara"
+ },
+ {
+  "q": "Manakah kondisi payudara yang termasuk normal?",
+  "o": [
+   "Keluar darah dari puting tanpa sebab yang jelas",
+   "Kulit payudara berkerut seperti kulit jeruk",
+   "Ukuran payudara kanan dan kiri sedikit berbeda",
+   "Puting yang baru-baru ini tertarik ke dalam"
+  ],
+  "a": 2,
+  "e": "Ukuran payudara kanan dan kiri yang sedikit berbeda umum terjadi dan biasanya normal. Tanda lain pada pilihan itu perlu diperiksakan.",
+  "s": "Mengenal Payudara"
+ },
+ {
+  "q": "Menjelang menstruasi, payudara terasa lebih penuh dan sedikit nyeri. Hal ini biasanya merupakan …",
+  "o": [
+   "Tanda pasti kanker payudara",
+   "Perubahan karena pengaruh hormon menstruasi",
+   "Tanda infeksi berat",
+   "Tanda payudara mengalami kerusakan"
+  ],
+  "a": 1,
+  "e": "Menjelang menstruasi, hormon dapat membuat payudara terasa penuh dan sedikit nyeri. Ini umumnya perubahan yang biasa.",
+  "s": "Mengenal Payudara"
+ },
+ {
+  "q": "Payudara tersusun atas …",
+  "o": [
+   "Kelenjar susu saja",
+   "Jaringan lemak saja",
+   "Otot dan tulang",
+   "Kelenjar susu, saluran susu, lemak, dan jaringan ikat"
+  ],
+  "a": 3,
+  "e": "Payudara tersusun atas kelenjar susu, saluran susu, jaringan lemak, dan jaringan ikat.",
+  "s": "Mengenal Payudara"
+ },
+ {
+  "q": "Saat SADARI, perubahan mana yang perlu kamu waspadai?",
+  "o": [
+   "Benjolan atau penebalan baru yang tidak hilang",
+   "Ukuran payudara kanan dan kiri sedikit berbeda sejak lama",
+   "Payudara terasa penuh menjelang menstruasi",
+   "Nyeri ringan yang hilang setelah menstruasi"
+  ],
+  "a": 0,
+  "e": "Benjolan atau penebalan baru yang tidak hilang perlu diwaspadai dan diperiksakan ke tenaga kesehatan.",
+  "s": "Perubahan yang Perlu Diwaspadai"
+ },
+ {
+  "q": "Perubahan kulit payudara mana yang perlu diwaspadai?",
+  "o": [
+   "Kulit terasa lembut",
+   "Warna kulit sama dengan bagian di sekitarnya",
+   "Kulit kemerahan, berkerut seperti kulit jeruk, atau tampak cekung",
+   "Kulit berkeringat saat cuaca panas"
+  ],
+  "a": 2,
+  "e": "Kulit yang kemerahan, berkerut seperti kulit jeruk, atau tampak cekung adalah perubahan yang perlu diwaspadai.",
+  "s": "Perubahan yang Perlu Diwaspadai"
+ },
+ {
+  "q": "Perubahan puting mana yang perlu diwaspadai?",
+  "o": [
+   "Puting menegang saat udara dingin",
+   "Puting baru tertarik ke dalam, atau keluar cairan/darah padahal tidak menyusui",
+   "Warna puting menjadi lebih gelap sejak pubertas",
+   "Ukuran puting kanan dan kiri berbeda sejak lahir"
+  ],
+  "a": 1,
+  "e": "Puting yang baru tertarik ke dalam, atau mengeluarkan cairan atau darah saat tidak menyusui, perlu diperiksakan.",
+  "s": "Perubahan yang Perlu Diwaspadai"
+ },
+ {
+  "q": "Tanda mana yang perlu diperiksakan ke tenaga kesehatan?",
+  "o": [
+   "Payudara terasa kencang menjelang menstruasi",
+   "Payudara membesar saat pubertas",
+   "Kulit payudara lebih sensitif saat menstruasi",
+   "Luka pada payudara atau puting yang tidak kunjung sembuh"
+  ],
+  "a": 3,
+  "e": "Luka pada payudara atau puting yang tidak kunjung sembuh perlu diperiksakan ke tenaga kesehatan.",
+  "s": "Perubahan yang Perlu Diwaspadai"
+ },
+ {
+  "q": "Manakah yang termasuk faktor risiko kanker payudara (hal yang memperbesar kemungkinan terkena)?",
+  "o": [
+   "Rutin minum air putih",
+   "Tidur yang cukup",
+   "Ada keluarga dekat yang pernah terkena kanker payudara",
+   "Olahraga teratur"
+  ],
+  "a": 2,
+  "e": "Riwayat kanker payudara pada keluarga dekat adalah salah satu faktor risiko.",
+  "s": "Faktor Risiko Kanker Payudara"
+ },
+ {
+  "q": "Kebiasaan atau kondisi yang dapat memperbesar risiko kanker payudara adalah …",
+  "o": [
+   "Kurang bergerak, kegemukan (obesitas), merokok, dan minum alkohol",
+   "Banyak makan sayur dan buah",
+   "Menjaga berat badan tetap ideal",
+   "Berolahraga secara teratur"
+  ],
+  "a": 0,
+  "e": "Kurang bergerak, obesitas, merokok, dan alkohol dapat memperbesar risiko. Pola hidup sehat membantu menurunkannya.",
+  "s": "Faktor Risiko Kanker Payudara"
+ },
+ {
+  "q": "Menstruasi pertama pada usia sangat muda (kurang dari 12 tahun) berhubungan dengan …",
+  "o": [
+   "Risiko kanker payudara yang menurun",
+   "Tidak ada hubungan dengan kanker payudara",
+   "Tubuh menjadi kebal terhadap kanker payudara",
+   "Risiko yang meningkat karena tubuh terpapar hormon estrogen lebih lama"
+  ],
+  "a": 3,
+  "e": "Menstruasi pertama pada usia sangat muda berarti tubuh terpapar hormon estrogen lebih lama, sehingga risikonya meningkat.",
+  "s": "Faktor Risiko Kanker Payudara"
+ },
+ {
+  "q": "Manakah pernyataan yang benar tentang kanker payudara?",
+  "o": [
+   "Hanya menyerang perempuan lanjut usia",
+   "Bisa terjadi pada usia muda, sehingga perlu waspada sejak dini",
+   "Tidak mungkin terjadi jika tidak ada riwayat dalam keluarga",
+   "Hanya menyerang perempuan yang sudah menikah"
+  ],
+  "a": 1,
+  "e": "Kanker payudara bisa terjadi pada usia muda, jadi kewaspadaan perlu dimulai sejak dini. Tidak adanya riwayat keluarga tidak berarti bebas risiko.",
+  "s": "Faktor Risiko Kanker Payudara"
+ },
+ {
+  "q": "Bagi yang masih menstruasi, kapan waktu terbaik melakukan SADARI?",
+  "o": [
+   "Pada hari pertama menstruasi",
+   "Satu hari sebelum menstruasi",
+   "Hari ke-7 sampai ke-10, dihitung dari hari pertama menstruasi",
+   "Saat payudara terasa paling nyeri"
+  ],
+  "a": 2,
+  "e": "Waktu terbaik SADARI adalah hari ke-7 sampai ke-10 dihitung dari hari pertama menstruasi, saat payudara tidak terlalu padat atau nyeri.",
+  "s": "Cara Melakukan SADARI"
+ },
+ {
+  "q": "Apa langkah pertama dalam SADARI?",
+  "o": [
+   "Melihat bentuk, ukuran, dan kulit payudara di depan cermin dengan beberapa posisi tangan",
+   "Langsung meraba payudara dengan tekanan kuat",
+   "Memencet puting sekuat mungkin",
+   "Mengompres payudara dengan air hangat"
+  ],
+  "a": 0,
+  "e": "Langkah pertama adalah mengamati bentuk, ukuran, dan kulit payudara di depan cermin dengan beberapa posisi tangan.",
+  "s": "Cara Melakukan SADARI"
+ },
+ {
+  "q": "Bagian tangan mana yang digunakan untuk meraba payudara?",
+  "o": [
+   "Ujung kuku",
+   "Punggung tangan",
+   "Kepalan tangan",
+   "Bantalan tiga jari (telunjuk, jari tengah, dan jari manis)"
+  ],
+  "a": 3,
+  "e": "Perabaan memakai bantalan tiga jari (telunjuk, jari tengah, dan jari manis), bukan ujung kuku atau kepalan tangan.",
+  "s": "Cara Melakukan SADARI"
+ },
+ {
+  "q": "Bagaimana cara meraba payudara yang benar?",
+  "o": [
+   "Menekan satu titik saja",
+   "Gerakan melingkar atau naik-turun di seluruh payudara sampai ketiak, dengan tekanan ringan, sedang, dan kuat",
+   "Meraba secara acak tanpa pola",
+   "Meraba bagian sekitar puting saja"
+  ],
+  "a": 1,
+  "e": "Raba seluruh payudara sampai ketiak dengan gerakan melingkar atau naik-turun, memakai tekanan ringan, sedang, lalu kuat.",
+  "s": "Cara Melakukan SADARI"
+ },
+ {
+  "q": "Manakah pernyataan yang benar tentang keterbatasan SADARI?",
+  "o": [
+   "SADARI dapat menggantikan mamografi dan pemeriksaan dokter",
+   "SADARI pasti menemukan semua jenis kanker payudara",
+   "SADARI tidak menggantikan pemeriksaan oleh tenaga kesehatan",
+   "SADARI tidak ada manfaatnya sama sekali"
+  ],
+  "a": 2,
+  "e": "SADARI tidak menggantikan pemeriksaan oleh tenaga kesehatan, dan tidak dapat menemukan semua jenis kanker payudara.",
+  "s": "Keterbatasan dan Tindak Lanjut"
+ },
+ {
+  "q": "Jika menemukan benjolan saat SADARI, apa yang sebaiknya dilakukan?",
+  "o": [
+   "Segera periksa ke tenaga kesehatan (puskesmas atau dokter)",
+   "Menunggu sampai benjolan hilang sendiri",
+   "Memencet benjolan tersebut",
+   "Mengoleskan obat sendiri"
+  ],
+  "a": 0,
+  "e": "Bila menemukan benjolan, segera periksa ke tenaga kesehatan. Jangan menunggu, memencet, atau mengobati sendiri.",
+  "s": "Keterbatasan dan Tindak Lanjut"
+ },
+ {
+  "q": "Manakah pernyataan yang benar tentang benjolan di payudara?",
+  "o": [
+   "Semua benjolan pasti kanker",
+   "Semua benjolan pasti jinak sehingga tidak perlu diperiksa",
+   "Tidak perlu diperiksa jika tidak terasa nyeri",
+   "Tidak semua benjolan adalah kanker, tetapi perlu dipastikan oleh tenaga kesehatan"
+  ],
+  "a": 3,
+  "e": "Tidak semua benjolan adalah kanker, tetapi hanya tenaga kesehatan yang dapat memastikannya. Benjolan tanpa nyeri pun tetap perlu diperiksa.",
+  "s": "Keterbatasan dan Tindak Lanjut"
+ },
+ {
+  "q": "Jika bulan ini kamu tidak menemukan perubahan saat SADARI, apa yang sebaiknya dilakukan?",
+  "o": [
+   "Tidak perlu melakukan SADARI lagi",
+   "Tetap melakukan SADARI setiap bulan",
+   "Melakukan SADARI satu kali setahun saja",
+   "Berhenti SADARI sampai muncul keluhan"
+  ],
+  "a": 1,
+  "e": "Walaupun tidak ada perubahan bulan ini, SADARI tetap dilakukan setiap bulan agar kamu selalu mengenal kondisimu.",
+  "s": "Keterbatasan dan Tindak Lanjut"
+ }
+];
+
+/* Pernyataan sikap (20 butir). neg:true = pernyataan negatif, skor dibalik. */
+var SIKAP = [
+ {
+  "t": "Menurut saya, saya perlu mendapat informasi tentang kesehatan payudara.",
+  "neg": false
+ },
+ {
+  "t": "Saya mau membaca atau menonton materi tentang kesehatan payudara.",
+  "neg": false
+ },
+ {
+  "t": "Menurut saya, informasi tentang kesehatan payudara tidak penting bagi remaja seperti saya.",
+  "neg": true
+ },
+ {
+  "t": "Saya malu, sehingga enggan mencari informasi tentang payudara.",
+  "neg": true
+ },
+ {
+  "t": "Menurut saya, mengenal bentuk dan kondisi normal payudara sendiri itu penting.",
+  "neg": false
+ },
+ {
+  "t": "Remaja putri perlu waspada terhadap perubahan pada payudaranya sejak dini.",
+  "neg": false
+ },
+ {
+  "t": "Kondisi payudara belum perlu diperhatikan sebelum dewasa.",
+  "neg": true
+ },
+ {
+  "t": "Remaja tidak perlu khawatir tentang kanker payudara.",
+  "neg": true
+ },
+ {
+  "t": "SADARI perlu diajarkan kepada remaja putri.",
+  "neg": false
+ },
+ {
+  "t": "Belajar SADARI lewat media digital, seperti website, dapat membantu saya.",
+  "neg": false
+ },
+ {
+  "t": "Belajar SADARI hanya membuang-buang waktu.",
+  "neg": true
+ },
+ {
+  "t": "SADARI terlalu rumit, sehingga remaja tidak perlu mempelajarinya.",
+  "neg": true
+ },
+ {
+  "t": "Saya mau memeriksa payudara saya sendiri setiap bulan.",
+  "neg": false
+ },
+ {
+  "t": "Saya mau menyediakan waktu khusus untuk melihat dan meraba payudara saya.",
+  "neg": false
+ },
+ {
+  "t": "Saya merasa tidak nyaman, sehingga tidak mau memeriksa payudara saya sendiri.",
+  "neg": true
+ },
+ {
+  "t": "Saya hanya akan memeriksa payudara jika sudah ada keluhan.",
+  "neg": true
+ },
+ {
+  "t": "Jika menemukan perubahan pada payudara, saya akan segera memeriksakannya ke tenaga kesehatan.",
+  "neg": false
+ },
+ {
+  "t": "Jika menemukan perubahan pada payudara, saya akan memberi tahu orang tua atau orang dewasa yang saya percaya.",
+  "neg": false
+ },
+ {
+  "t": "Jika menemukan benjolan di payudara, saya akan menunggu sampai benjolan itu hilang sendiri.",
+  "neg": true
+ },
+ {
+  "t": "Saya malu memeriksakan payudara ke tenaga kesehatan, sehingga lebih baik ditunda.",
+  "neg": true
+ }
 ];
 
 /* Pertanyaan refleksi Know Your Breast */
@@ -553,21 +942,22 @@ var CHK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L
 
 var STEPS = [
   {n:"Beranda", full:"BRESTA"},
+  {n:"Pretest", full:"Pretest"},
   {n:"Edukasi kanker payudara", full:"Edukasi kanker payudara"},
   {n:"Video demonstrasi SADARI", full:"Video demonstrasi SADARI"},
   {n:"Know your breast", full:"Know your breast"},
   {n:"Health alert", full:"Health alert"},
   {n:"Post-test dan sertifikat", full:"Post-test dan sertifikat"}
 ];
-var THEME_HEX = {"0":"#C7335F","1":"#F6F3FA","2":"#1E2A5E","3":"#F4B63F","4a":"#D3EEE3","4b":"#FBD9E3","4c":"#FFE6A8","5":"#F6F3FA","6":"#1E2A5E"};
-var WIPE = [{bg:"#1E2A5E",fg:"#F6F3FA"},{bg:"#C7335F",fg:"#fff"},{bg:"#F4B63F",fg:"#1E2A5E"},{bg:"#1E2A5E",fg:"#F4B63F"},{bg:"#C7335F",fg:"#fff"},{bg:"#1E2A5E",fg:"#F6F3FA"}];
+var THEME_HEX = {"0":"#C7335F","1":"#DDE3F8","2":"#F6F3FA","3":"#1E2A5E","4":"#F4B63F","5a":"#D3EEE3","5b":"#FBD9E3","5c":"#FFE6A8","6":"#F6F3FA","7":"#1E2A5E"};
+var WIPE = [{bg:"#1E2A5E",fg:"#F6F3FA"},{bg:"#1E2A5E",fg:"#DDE3F8"},{bg:"#C7335F",fg:"#fff"},{bg:"#F4B63F",fg:"#1E2A5E"},{bg:"#1E2A5E",fg:"#F4B63F"},{bg:"#C7335F",fg:"#fff"},{bg:"#1E2A5E",fg:"#F6F3FA"}];
 var cur = 0, maxReached = 0, busy = false, videoSeen = false, kybResult = null, submitted = false;
 
 /* ---------- tema, stepper, navigasi ---------- */
 function setTheme(){
   var t = String(cur);
-  if(cur===4) t = "4"+(kybResult||"a");
-  if(cur===5 && submitted) t = "6";
+  if(cur===5) t = "5"+(kybResult||"a");
+  if(cur===6 && submitted) t = "7";
   document.body.setAttribute("data-theme", t);
   var m = document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute("content", THEME_HEX[t]);
 }
@@ -579,7 +969,7 @@ function buildStepper(){
     b.innerHTML = i===0 ? '<span class="h"></span>' : String(i);
     b.setAttribute("aria-label", (i===0 ? "Beranda" : "Bab "+i+": "+s.n));
     if(i===cur) b.setAttribute("aria-current","step");
-    b.disabled = i>maxReached;
+    b.disabled = i>maxReached || testRunning();
     b.onclick = function(){ go(i,b); };
     n.appendChild(b);
   });
@@ -592,16 +982,18 @@ function swap(i){
 }
 function enter(i){
   var h = $("s"+i).querySelector(".chhead");
-  if(h && !(i===5 && submitted)){ h.classList.remove("play"); void h.offsetWidth; h.classList.add("play"); }
+  if(h && !(i===6 && submitted)){ h.classList.remove("play"); void h.offsetWidth; h.classList.add("play"); }
   if(i===0) playHero();
-  if(i===1) eduEnter();
-  if(i===2) sadariEnter();
-  if(i===3) kybEnter();
-  if(i===4) alertEnter();
+  if(i===1) preEnter();
+  if(i===2) eduEnter();
+  if(i===3) sadariEnter();
+  if(i===4) kybEnter();
+  if(i===5) alertEnter();
+  if(i===6) postEnter();
 }
 /* transisi antarbab: iris lingkaran dari tombol yang disentuh, membawa nama bab, lalu menutup ke tengah */
 function go(i,el){
-  if(i===cur || busy) return;
+  if(i===cur || busy || testRunning()) return;
   if(i>maxReached) maxReached = i;
   if(rm() || !document.body.animate){ swap(i); return; }
   busy = true;
@@ -645,7 +1037,7 @@ function playHero(){ var a = $("heroArt"); a.classList.remove("draw"); void a.of
 })();
 $("heroCta").onclick = function(e){ e.preventDefault(); $("mulai").scrollIntoView({behavior:rm()?"auto":"smooth",block:"center"}); };
 $("consent").onchange = function(){ $("startBtn").disabled = !this.checked; };
-$("startBtn").onclick = function(){ go(1,this); };
+$("startBtn").onclick = function(){ go(preRes ? 2 : 1, this); };
 
 /* ---------- bab 1: edukasi ---------- */
 var EDU = [
@@ -711,6 +1103,8 @@ function showEdu(i,first){
   document.querySelectorAll("#eduTabs .tab").forEach(function(b,k){ b.setAttribute("aria-selected",k===i?"true":"false"); b.classList.toggle("seen",!!eduSeen[k]); });
   document.querySelectorAll("#eduSegs b").forEach(function(b,k){ b.classList.toggle("f",!!eduSeen[k]); });
   $("eduProg").textContent = "Bagian yang sudah kamu buka: "+n+" dari "+EDU.length;
+  if(n>=EDU.length && $("toVideo").hidden){ var tv = $("toVideo"); tv.hidden = false; $("eduHint").hidden = true; if(!rm() && tv.animate) tv.animate([{opacity:0,transform:"translateY(14px) scale(.92)"},{opacity:1,transform:"none"}],{duration:420,easing:"cubic-bezier(.2,.8,.2,1)"}); }
+  else if(n<EDU.length) $("eduHint").textContent = "Buka kelima bagian di atas untuk melanjutkan ke video. Tersisa "+(EDU.length-n)+" bagian.";
   var render = function(){ var e = EDU[i]; $("eduPanel").innerHTML = e.special ? anatomyHTML() : e.html; if(e.special) initAnatomy(); };
   if(first) render(); else slideSwap($("eduPanel"),render,dir);
 }
@@ -809,7 +1203,7 @@ function renderKyb(dir,first){
   var q = KYB[kybIdx];
   var tiles = KYB_OPTS.map(function(o){ return '<button type="button" class="tile'+(kybAns[kybIdx]===o.v?" sel":"")+'" data-v="'+o.v+'"><span class="o">'+CHK+'</span><span>'+esc(o.t)+'</span></button>'; }).join("");
   var render = function(){
-    $("kybStage").innerHTML = progHTML(KYB.length,kybIdx)+'<p class="qcount">Pertanyaan '+(kybIdx+1)+' dari '+KYB.length+'</p><h2 class="qtext" style="margin-top:0">'+esc(q)+'</h2><div class="tiles">'+tiles+'</div><div class="wiz-nav">'+(kybIdx>0?'<button class="link" id="kBack">Sebelumnya</button>':'<button class="link" data-go="2">Kembali ke video</button>')+'<span></span></div>';
+    $("kybStage").innerHTML = progHTML(KYB.length,kybIdx)+'<p class="qcount">Pertanyaan '+(kybIdx+1)+' dari '+KYB.length+'</p><h2 class="qtext" style="margin-top:0">'+esc(q)+'</h2><div class="tiles">'+tiles+'</div><div class="wiz-nav">'+(kybIdx>0?'<button class="link" id="kBack">Sebelumnya</button>':'<button class="link" data-go="3">Kembali ke video</button>')+'<span></span></div>';
     var kb = $("kBack"); if(kb) kb.onclick = function(){ kybIdx--; renderKyb(-1); };
   };
   if(first) render(); else slideSwap($("kybStage"),render,dir);
@@ -825,7 +1219,7 @@ $("kybStage").addEventListener("click",function(e){
     else {
       var v = kybAns;
       kybResult = (v.indexOf("change")>-1 || v.indexOf("consult")>-1) ? "b" : (v.indexOf("unsure")>-1 ? "c" : "a");
-      go(4,t);
+      go(5,t);
     }
   }, rm()?0:420);
 });
@@ -847,70 +1241,195 @@ function alertEnter(){
   box.innerHTML = '<div class="aicon'+(k==="b"?" warn":"")+'">'+ICONS[k]+'</div><h2 class="ah" style="margin-top:0">'+esc(A.h)+'</h2>'+A.p.map(function(t){return '<p class="lead">'+esc(t)+'</p>';}).join("")+'<h2 style="font-size:22px;margin-top:30px">Langkah berikutnya</h2><ol class="steps2">'+A.s.map(function(t){return '<li>'+esc(t)+'</li>';}).join("")+'</ol>';
   void box.offsetWidth; box.classList.add("draw");
 }
-$("kybRetry").onclick = function(){ go(3,this); };
+$("kybRetry").onclick = function(){ go(4,this); };
 
-/* ---------- bab 5: post-test (satu soal per layar) ---------- */
-var ptIdx = 0, ptAns = [], ptOrder = [], ptId = {rid:"",age:"",kelas:""}, ptScore = 0;
-(function(){ QUESTIONS.forEach(function(q){ ptOrder.push(shuffle(q.o.map(function(_,k){return k;}))); ptAns.push(null); }); })();
-function renderPT(dir,first){
-  var N = QUESTIONS.length, html;
-  if(ptIdx===0){
-    html = progHTML(N+1,0)+'<h2 class="qtext" style="margin-top:0">Isi identitas minimal</h2><p>Gunakan kode responden dari peneliti. Bila tidak ada, gunakan inisial saja. Jangan isi nama lengkap, alamat, atau nomor telepon.</p>'+
+/* ---------- mesin tes: pretest (bab 1) dan post-test (bab 6) ---------- */
+var ptId = {rid:"",age:"",kelas:""}, preRes = null, postRes = null, T = null;
+var SKALA = [{v:4,t:"Sangat setuju"},{v:3,t:"Setuju"},{v:2,t:"Tidak setuju"},{v:1,t:"Sangat tidak setuju"}];
+var WAKTU = (typeof CONFIG.WAKTU_PER_SOAL === "number") ? CONFIG.WAKTU_PER_SOAL : 45;
+function testRunning(){ return !!(T && !T.done && T.step>0); }
+function newTest(phase){
+  var steps = [{k:"intro"}];
+  shuffle(QUESTIONS.map(function(_,i){return i;})).forEach(function(i){ steps.push({k:"q",i:i}); });
+  steps.push({k:"sec"});
+  SIKAP.forEach(function(_,i){ steps.push({k:"s",i:i}); });
+  return {phase:phase, steps:steps, step:0, note:"",
+    opts:QUESTIONS.map(function(q){ return shuffle(q.o.map(function(_,k){return k;})); }),
+    ans:QUESTIONS.map(function(){return null;}), att:SIKAP.map(function(){return null;}), tq:QUESTIONS.map(function(){return 0;}),
+    away:0, awayMs:0, awayAt:0, blocked:0, t0:0, qStart:0, timer:null, tick:null, done:false,
+    stage: phase==="pre" ? "preStage" : "ptStage"};
+}
+function renderTest(dir,first){
+  var st = T.steps[T.step], tot = T.steps.length, pre = T.phase==="pre", html = "", nm = pre ? "pretest" : "post-test";
+  clearTimeout(T.timer); clearInterval(T.tick);
+  if(st.k==="intro"){
+    html = progHTML(tot,0)+'<h2 class="qtext" style="margin-top:0">Sebelum mulai '+nm+'</h2>'+
+      '<ul class="rows"><li>Ada '+QUESTIONS.length+' soal pengetahuan, lalu '+SIKAP.length+' pernyataan sikap. Bagian sikap tidak punya jawaban benar atau salah.</li>'+
+      (WAKTU ? '<li>Tiap soal pengetahuan dibatasi '+WAKTU+' detik. Soal yang habis waktunya dihitung tidak terjawab.</li>' : '')+
+      '<li>Soal tidak bisa diulang atau dikembalikan, dan urutannya diacak untuk tiap orang.</li>'+
+      '<li>Ini bukan nilai sekolah. Jawaban jujurmu yang paling membantu penelitian.</li></ul>'+
+      '<div class="callout" style="max-width:640px">Kerjakan sendiri. Jangan memakai ChatGPT, Gemini, Google Lens, atau AI lain. Jangan membuka buku atau aplikasi lain, dan jangan bertanya ke teman. Meninggalkan halaman ini tercatat.</div>'+
       '<label class="f" for="rid">Kode responden atau inisial</label><input type="text" id="rid" maxlength="12" autocomplete="off" placeholder="contoh: R-014 atau AS" value="'+esc(ptId.rid)+'">'+
+      '<p class="small" style="margin:6px 0 0">'+(pre ? "Ingat kodenya. Kode yang sama dipakai lagi saat post-test." : "Gunakan kode yang sama dengan saat pretest.")+'</p>'+
       '<label class="f" for="age">Usia (tahun)</label><input type="number" id="age" min="10" max="25" inputmode="numeric" value="'+esc(ptId.age)+'">'+
       '<label class="f" for="kelas">Kelas</label><input type="text" id="kelas" maxlength="12" autocomplete="off" placeholder="contoh: X-2" value="'+esc(ptId.kelas)+'">'+
-      '<p class="err" id="ptErr" role="alert"></p><div class="wiz-nav"><button class="link" data-go="4">Kembali</button><button class="btn" id="ptNext">Mulai soal '+CHEV+'</button></div>';
+      '<label class="check"><input type="checkbox" id="pledge"><span class="box">'+CHK+'</span><span>Saya berjanji mengerjakan sendiri, tanpa AI, buku, atau bantuan orang lain.</span></label>'+
+      '<p class="err" id="ptErr" role="alert"></p><div class="wiz-nav"><button class="link" data-go="'+(pre?0:5)+'">Kembali</button><button class="btn" id="tNext" disabled>Mulai '+nm+' '+CHEV+'</button></div>';
+  } else if(st.k==="sec"){
+    html = progHTML(tot,T.step)+'<h2 class="qtext" style="margin-top:0">Bagian sikap</h2><p class="lead">Sekarang '+SIKAP.length+' pernyataan tentang pendapatmu. Tidak ada jawaban benar atau salah, dan tidak ada batas waktu. Pilih yang paling sesuai denganmu.</p>'+
+      '<div class="wiz-nav"><span></span><button class="btn" id="tNext">Mulai bagian sikap '+CHEV+'</button></div>';
+  } else if(st.k==="q"){
+    var q = QUESTIONS[st.i], cur_ = T.ans[st.i];
+    var tiles = T.opts[st.i].map(function(k){ return '<button type="button" class="tile'+(cur_===k?" sel":"")+'" data-k="'+k+'"><span class="o">'+CHK+'</span><span>'+esc(q.o[k])+'</span></button>'; }).join("");
+    html = progHTML(tot,T.step)+'<div class="tmeta"><p class="qcount">Soal '+T.step+' dari '+QUESTIONS.length+'</p>'+(WAKTU ? '<div class="tclock" id="tclock" aria-hidden="true"><span id="tsec">'+WAKTU+'</span> dtk</div>' : '')+'</div>'+
+      (WAKTU ? '<div class="tbar" aria-hidden="true"><i id="tfill"></i></div>' : '')+(T.note ? '<p class="tnote" role="status">'+esc(T.note)+'</p>' : '')+
+      '<h2 class="qtext" style="margin-top:0">'+esc(q.q)+'</h2><div class="tiles">'+tiles+'</div><div class="wiz-nav"><span></span><button class="btn" id="tNext"'+(cur_===null?" disabled":"")+'>Berikutnya '+CHEV+'</button></div>';
   } else {
-    var q = QUESTIONS[ptIdx-1], last = ptIdx===N;
-    var tiles = ptOrder[ptIdx-1].map(function(k){ return '<button type="button" class="tile'+(ptAns[ptIdx-1]===k?" sel":"")+'" data-k="'+k+'"><span class="o">'+CHK+'</span><span>'+esc(q.o[k])+'</span></button>'; }).join("");
-    html = progHTML(N+1,ptIdx)+'<p class="qcount">Soal '+ptIdx+' dari '+N+'</p><h2 class="qtext" style="margin-top:0">'+esc(q.q)+'</h2><div class="tiles">'+tiles+'</div><p class="err" id="ptErr" role="alert"></p><div class="wiz-nav"><button class="link" id="ptBack">Sebelumnya</button><button class="btn" id="ptNext"'+(ptAns[ptIdx-1]===null?" disabled":"")+'>'+(last?"Kirim jawaban":"Berikutnya "+CHEV)+'</button></div>';
+    var n = T.step-QUESTIONS.length-1, last = T.step===tot-1, v = T.att[st.i];
+    var tl = SKALA.map(function(o){ return '<button type="button" class="tile'+(v===o.v?" sel":"")+'" data-k="'+o.v+'"><span class="o">'+CHK+'</span><span>'+o.t+'</span></button>'; }).join("");
+    html = progHTML(tot,T.step)+'<p class="qcount">Pernyataan '+n+' dari '+SIKAP.length+'</p><h2 class="qtext" style="margin-top:0;font-size:clamp(22px,4vw,32px)">'+esc(SIKAP[st.i].t)+'</h2><div class="tiles scale">'+tl+'</div>'+
+      '<div class="wiz-nav"><span></span><button class="btn" id="tNext"'+(v===null?" disabled":"")+'>'+(last?"Selesai":"Berikutnya "+CHEV)+'</button></div>';
   }
-  var render = function(){ $("ptStage").innerHTML = html; bindPT(); };
-  if(first) render(); else slideSwap($("ptStage"),render,dir);
+  T.note = "";
+  var stage = $(T.stage);
+  var render = function(){ stage.innerHTML = html; if(!first) window.scrollTo(0,Math.max(0,stage.getBoundingClientRect().top+window.pageYOffset-84)); bindTest(st); if(st.k==="q") startClock(st.i); };
+  if(first) render(); else slideSwap(stage,render,dir);
 }
-function bindPT(){
-  var nx = $("ptNext"), bk = $("ptBack");
-  if(bk) bk.onclick = function(){ ptIdx--; renderPT(-1); };
-  document.querySelectorAll("#ptStage .tile").forEach(function(t){
+function startClock(qi){
+  T.qStart = Date.now();
+  if(!WAKTU) return;
+  var fill = $("tfill"), sec = $("tsec"), clk = $("tclock");
+  if(fill){ fill.style.transition = "none"; fill.style.width = "100%"; void fill.offsetWidth; fill.style.transition = "width "+WAKTU+"s linear"; fill.style.width = "0%"; }
+  T.tick = setInterval(function(){
+    var left = Math.max(0,Math.ceil(WAKTU-(Date.now()-T.qStart)/1000));
+    if(sec) sec.textContent = left; if(clk) clk.classList.toggle("low",left<=10);
+  },250);
+  T.timer = setTimeout(function(){
+    if(!testRunning()) return;
+    T.tq[qi] = WAKTU;
+    if(T.ans[qi]===null) T.note = "Waktu soal sebelumnya habis, jadi dihitung tidak terjawab.";
+    advance();
+  }, WAKTU*1000);
+}
+function bindTest(st){
+  var nx = $("tNext");
+  if(st.k==="intro"){
+    var pl = $("pledge");
+    pl.onchange = function(){ nx.disabled = !pl.checked; };
+    nx.onclick = function(){
+      var rid = $("rid").value.trim();
+      if(!rid){ $("ptErr").textContent = "Isi kode responden atau inisial dulu."; $("rid").focus(); return; }
+      var ag = $("age").value.trim(), kl = $("kelas").value.trim();
+      if(!ag || !kl){ $("ptErr").textContent = "Isi usia dan kelas dulu."; return; }
+      ptId = {rid:rid, age:ag, kelas:kl};
+      T.t0 = Date.now(); advance();
+    };
+    return;
+  }
+  if(st.k==="sec"){ nx.onclick = advance; return; }
+  document.querySelectorAll("#"+T.stage+" .tile").forEach(function(t){
     t.onclick = function(){
-      ptAns[ptIdx-1] = parseInt(t.getAttribute("data-k"),10);
-      document.querySelectorAll("#ptStage .tile").forEach(function(b){ b.classList.toggle("sel",b===t); });
-      nx.disabled = false; $("ptErr").textContent = "";
+      var k = parseInt(t.getAttribute("data-k"),10);
+      if(st.k==="q") T.ans[st.i] = k; else T.att[st.i] = k;
+      document.querySelectorAll("#"+T.stage+" .tile").forEach(function(b){ b.classList.toggle("sel",b===t); });
+      nx.disabled = false;
     };
   });
   nx.onclick = function(){
-    if(ptIdx===0){
-      var rid = $("rid").value.trim();
-      if(!rid){ $("ptErr").textContent = "Isi kode responden atau inisial dulu."; $("rid").focus(); return; }
-      ptId = {rid:rid, age:$("age").value.trim(), kelas:$("kelas").value.trim()};
-    }
-    if(ptIdx===QUESTIONS.length){ submitPT(); return; }
-    ptIdx++; renderPT(1);
+    if(st.k==="q") T.tq[st.i] = Math.min(WAKTU||999,Math.round((Date.now()-T.qStart)/1000));
+    advance();
   };
 }
-function submitPT(){
-  if(submitted) return;
-  for(var i=0;i<QUESTIONS.length;i++){ if(ptAns[i]===null){ ptIdx = i+1; renderPT(-1); return; } }
-  submitted = true;
-  var correct = 0, rev = "", total = QUESTIONS.length;
+function advance(){
+  if(!testRunning() && T.step>0) return;
+  T.step++;
+  if(T.step>=T.steps.length){ finishTest(); return; }
+  if(T.step===1) buildStepper();
+  renderTest(1);
+}
+function sikapSkor(att){ var t = 0; att.forEach(function(v,i){ t += SIKAP[i].neg ? 5-v : v; }); return t; }
+function finishTest(){
+  T.done = true; clearTimeout(T.timer); clearInterval(T.tick);
+  var correct = 0, blank = 0, total = QUESTIONS.length;
+  QUESTIONS.forEach(function(q,i){ if(T.ans[i]===null) blank++; else if(T.ans[i]===q.a) correct++; });
+  var score = Math.round(correct/total*100), sk = sikapSkor(T.att);
+  var res = {phase:T.phase, correct:correct, total:total, score:score, sikap:sk, ans:T.ans.slice()};
+  var payload = {fase:T.phase, kode:ptId.rid, usia:ptId.age, kelas:ptId.kelas, skor:score, benar:correct, total:total, kosong:blank,
+    jawaban:T.ans.map(function(a,i){ return a===null ? "-" : (a===QUESTIONS[i].a ? "1" : "0"); }).join(""),
+    sikap:T.att.join(""), skorSikap:sk, keluar:T.away, detikKeluar:Math.round(T.awayMs/1000), diblokir:T.blocked,
+    durasi:Math.round((Date.now()-T.t0)/1000), waktuSoal:T.tq.join(","), waktu:new Date().toISOString()};
+  if(T.phase==="pre"){
+    preRes = res; saveSession(); $("preStage").innerHTML = "";
+    $("preWizard").hidden = true; $("preDone").hidden = false; buildStepper(); window.scrollTo(0,0);
+    sendData(payload,"sendStatPre");
+  } else {
+    postRes = res; submitted = true; $("ptStage").innerHTML = ""; buildStepper(); showResult(res);
+    sendData(payload,"sendStat");
+  }
+}
+function showResult(res){
+  var rev = "", total = QUESTIONS.length;
   QUESTIONS.forEach(function(q,i){
-    var ok = ptAns[i]===q.a; if(ok) correct++;
-    var opts = ptOrder[i].map(function(k){ var mark = k===q.a ? "Jawaban benar: " : (k===ptAns[i] ? "Jawabanmu: " : ""); return (mark ? '<div>'+(k===q.a?'<span class="ok">':'<span>')+mark+'</span>'+esc(q.o[k])+'</div>' : ''); }).join("");
+    var a = res.ans[i], ok = a===q.a;
+    var opts = '<div><span>'+(a===null ? "Kamu tidak menjawab soal ini." : "Jawabanmu: "+esc(q.o[a]))+'</span></div><div><span class="ok">Jawaban benar:</span> '+esc(q.o[q.a])+'</div>';
     rev += '<details><summary><span class="st '+(ok?"y":"n")+'">'+(ok?"✓":"✕")+'</span><span>'+(i+1)+'. '+esc(q.q)+'</span></summary><div class="body">'+(ok?'<div><span class="ok">Jawabanmu benar:</span> '+esc(q.o[q.a])+'</div>':opts)+'<p>'+esc(q.e)+'</p></div></details>';
   });
-  var score = Math.round(correct/total*100); ptScore = score;
   $("review").innerHTML = rev;
-  $("scoreText").textContent = "Kamu menjawab benar "+correct+" dari "+total+" soal.";
+  $("scoreText").textContent = "Post-test: kamu menjawab benar "+res.correct+" dari "+total+" soal.";
+  if(preRes){
+    var d = res.correct-preRes.correct;
+    $("cmpText").textContent = "Pretest: "+preRes.correct+" dari "+total+" benar. " + (d>0 ? "Pengetahuanmu bertambah "+d+" soal." : (d===0 ? "Jumlah benar sama dengan pretest." : "Jumlah benar lebih sedikit dari pretest. Baca pembahasan di bawah untuk mengulang."));
+  } else $("cmpText").textContent = "";
   $("ptWizard").hidden = true; $("ptResult").hidden = false;
-  setTheme(); window.scrollTo(0,0);
-  var payload = {kode:ptId.rid, usia:ptId.age, kelas:ptId.kelas, skor:score, benar:correct, total:total,
-                 jawaban:ptAns.map(function(a,i){return a===QUESTIONS[i].a?1:0;}).join(""), waktu:new Date().toISOString()};
-  sendData(payload); drawCert(ptId.rid);
-  animateScore(score); confetti();
+  setTheme(); window.scrollTo(0,0); drawCert(ptId.rid); animateScore(res.score); confetti();
   var cv = $("cert"); if(!rm() && cv.animate) cv.animate([{opacity:0,transform:"scale(.9) rotate(-2deg)"},{opacity:1,transform:"scale(1.02) rotate(.4deg)",offset:.7},{opacity:1,transform:"none"}],{duration:900,delay:500,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"});
 }
-function sendData(p){
-  var st = $("sendStat");
+function preEnter(){
+  if(preRes){ $("preWizard").hidden = true; $("preDone").hidden = false; return; }
+  if(!T || T.phase!=="pre" || T.step===0){ T = newTest("pre"); renderTest(1,true); }
+}
+function postEnter(){
+  if(submitted) return;
+  if(!T || T.phase!=="post" || T.step===0){ T = newTest("post"); renderTest(1,true); }
+}
+/* ---------- penjaga kejujuran: keluar halaman, salin, tempel, cetak ---------- */
+function onAway(){ if(testRunning() && !T.awayAt) T.awayAt = Date.now(); }
+function onBack(){
+  if(!T || !T.awayAt) return;
+  var ms = Date.now()-T.awayAt; T.awayAt = 0;
+  if(ms<700 || !testRunning()) return;
+  T.away++; T.awayMs += ms;
+  $("awayP").textContent = "Kamu meninggalkan halaman selama "+Math.round(ms/1000)+" detik. Ini tercatat untuk peneliti. Waktu soal tetap berjalan. Kerjakan tanpa membuka aplikasi lain.";
+  $("away").classList.add("on"); $("awayBtn").focus();
+}
+$("awayBtn").onclick = function(){ $("away").classList.remove("on"); };
+document.addEventListener("visibilitychange",function(){ if(document.hidden) onAway(); else onBack(); });
+window.addEventListener("blur",onAway); window.addEventListener("focus",onBack);
+["copy","cut","paste","contextmenu","dragstart","selectstart"].forEach(function(ev){
+  document.addEventListener(ev,function(e){
+    if(!testRunning()) return;
+    e.preventDefault(); if(ev!=="selectstart" && ev!=="dragstart") T.blocked++;
+  });
+});
+document.addEventListener("keydown",function(e){
+  if(testRunning() && (e.ctrlKey||e.metaKey) && /^[cpsuax]$/i.test(e.key)){ e.preventDefault(); T.blocked++; }
+});
+window.addEventListener("beforeunload",function(e){ if(testRunning()){ e.preventDefault(); e.returnValue = ""; } });
+/* simpan hanya bahwa pretest sudah selesai, supaya muat ulang tidak membuat pretest dobel */
+function saveSession(){ try{ sessionStorage.setItem("bresta_pre", JSON.stringify({id:ptId,pre:{correct:preRes.correct,total:preRes.total,score:preRes.score,sikap:preRes.sikap}})); }catch(e){} }
+function restoreSession(){
+  try{
+    var j = JSON.parse(sessionStorage.getItem("bresta_pre")||"null"); if(!j) return;
+    ptId = j.id; preRes = {phase:"pre",correct:j.pre.correct,total:j.pre.total,score:j.pre.score,sikap:j.pre.sikap,ans:[]};
+    maxReached = 1;
+    var n = $("resumeNote"); n.hidden = false;
+    n.innerHTML = 'Pretest sudah tercatat untuk kode <strong>'+esc(ptId.rid)+'</strong>. Tekan "Mulai belajar" untuk melanjutkan ke edukasi. Bukan kamu? <button class="link" id="notMe" type="button" style="font-size:inherit">Mulai sebagai orang lain</button>';
+    $("notMe").onclick = function(){ try{ sessionStorage.removeItem("bresta_pre"); }catch(e){} location.reload(); };
+  }catch(e){}
+}
+
+function sendData(p,sid){
+  var st = $(sid||"sendStat");
   if(!CONFIG.SHEETS_URL){ st.textContent = "(Mode uji: data tidak dikirim.)"; return; }
   st.textContent = "Mengirim data…";
   fetch(CONFIG.SHEETS_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)})
@@ -1048,10 +1567,10 @@ function drawCert(name){
   g.fillStyle=MUTE; g.font="22px "+SANS; g.fillText("telah berhasil menyelesaikan program edukasi digital",L,y2);
   g.fillStyle=ROSED; g.font="700 43px "+SERIF; g.fillText("Edukasi Kesehatan Payudara & SADARI",L,y2+62);
   g.fillStyle="#4a3f52"; g.font="20px "+SANS;
-  var lines=wrapText(g,"Atas partisipasi dalam menyelesaikan materi edukasi dan post-test pada website BRESTA (Breast Education for Teens and Adolescents).",840);
+  var lines=wrapText(g,"Atas partisipasi dalam menyelesaikan pretest, materi edukasi, dan post-test pada website BRESTA (Breast Education for Teens and Adolescents).",840);
   lines.forEach(function(t,i){ g.fillText(t,L,y2+108+i*30); });
   var cy=y2+108+lines.length*30+22;
-  var mods=["Edukasi Kanker Payudara","Video SADARI","Know Your Breast","Health Alert","Post-test"], mx=L;
+  var mods=["Pretest","Edukasi Kanker Payudara","Video SADARI","Know Your Breast","Health Alert","Post-test"], mx=L;
   g.font="600 15px "+SANS;
   mods.forEach(function(m){
     var w=g.measureText(m).width+46; if(mx+w>980){ mx=L; cy+=46; }
@@ -1114,7 +1633,7 @@ $("dlCert").onclick = function(){
 };
 
 /* ---------- mulai ---------- */
-renderPT(1,true);
+restoreSession();
 swap(0);
 </script>
 </body>
